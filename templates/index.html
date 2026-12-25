@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}
+Home
+{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+
+    <div class="container text-center">
+
+        <h1 class="display-3 fw-bold">
+            AI Resume Analyzer
+        </h1>
+
+        <p class="lead mt-4">
+
+            Upload your resume, analyze your skills,
+            get ATS score and receive skill-based job recommendations.
+
+        </p>
+
+        <a href="/upload" class="btn btn-primary btn-lg mt-3">
+            Upload Resume
+        </a>
+
+    </div>
+
+</section>
+
+<section class="container mt-5 mb-5">
+
+    <div class="row">
+
+        <div class="col-md-4">
+
+            <div class="card shadow">
+
+                <div class="card-body text-center">
+
+                    <h3>📄 Resume Upload</h3>
+
+                    <p>Upload PDF or DOCX resumes securely.</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card shadow">
+
+                <div class="card-body text-center">
+
+                    <h3>🤖 AI Analysis</h3>
+
+                    <p>Extract skills and calculate ATS score.</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card shadow">
+
+                <div class="card-body text-center">
+
+                    <h3>💼 Job Suggestions</h3>
+
+                    <p>Get recommended jobs based on your skills.</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
