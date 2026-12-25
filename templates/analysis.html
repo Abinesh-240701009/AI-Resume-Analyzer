@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+
+{% block title %}
+Resume Analysis
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+<div class="card shadow-lg p-4">
+
+<h1 class="text-center text-primary">
+AI Resume Analysis Report
+</h1>
+
+<hr>
+
+<div class="row">
+
+<div class="col-md-6">
+
+<h3>ATS Score : {{ ats_score }}%</h3>
+
+<div style="width:300px; height:300px; margin:auto;">
+    <canvas id="atsChart"></canvas>
+</div>
+
+</div>
+
+<div class="col-md-6">
+
+<h3>Detected Skills</h3>
+
+{% for skill in skills %}
+
+<span class="badge bg-success fs-6 m-1 p-2">
+
+{{ skill }}
+
+</span>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+<hr>
+
+<h3 class="text-primary">
+Recommended Jobs
+</h3>
+
+{% if recommended_jobs %}
+
+<ul class="list-group">
+
+{% for job in recommended_jobs %}
+
+<li class="list-group-item">
+
+💼 {{ job }}
+
+</li>
+
+{% endfor %}
+
+</ul>
+
+{% endif %}
+
+<hr>
+
+<h3 class="text-primary">
+
+Resume Suggestions
+
+</h3>
+
+<ul class="list-group">
+
+{% for suggestion in suggestions %}
+
+<li class="list-group-item">
+
+⭐ {{ suggestion }}
+
+</li>
+
+{% endfor %}
+
+</ul>
+
+<hr>
+
+<h3>
+
+Extracted Resume Text
+
+</h3>
+
+<div class="border rounded p-3 bg-light"
+style="white-space: pre-wrap;
+height:300px;
+overflow:auto;">
+
+{{ resume_text }}
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Chart.js -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+const ctx = document.getElementById('atsChart');
+
+new Chart(ctx,{
+
+type:'doughnut',
+
+data:{
+
+labels:["ATS Score","Remaining"],
+
+datasets:[{
+
+data:[{{ ats_score }},100-{{ ats_score }}],
+
+backgroundColor:[
+
+'#28a745',
+
+'#dee2e6'
+
+]
+
+}]
+
+},
+
+options:{
+
+responsive:true,
+
+plugins:{
+
+legend:{
+
+position:'bottom'
+
+}
+
+}
+
+}
+
+});
+
+</script>
+
+{% endblock %}
